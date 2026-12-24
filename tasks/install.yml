@@ -27,7 +27,17 @@
         content: |
           [main]
           dns=none
+      register: __resolv_nm_conf
       when: network_manager.stat.exists
+
+    # Now and not in a handler: otherwise NetworkManager would write its own file over the one of the role
+    - name: "Reload NetworkManager"  # noqa: command-instead-of-module no-handler
+      ansible.builtin.shell: |
+        systemctl --quiet is-active NetworkManager || exit 0
+        systemctl reload NetworkManager && echo reloaded
+      register: __resolv_nm_reload
+      changed_when: "'reloaded' in __resolv_nm_reload.stdout"
+      when: __resolv_nm_conf is changed
 
 - name: "Warn if resolv config set without nameservers"
   ansible.builtin.debug:

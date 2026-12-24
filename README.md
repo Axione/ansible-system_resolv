@@ -48,7 +48,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | Variable | Default | Description |
 |----------|---------|--------------|
 | `resolv_nameservers` | `[]` | List of nameserver IPs. The template is only rendered if this list is non-empty — leave empty to keep the role a no-op. |
-| `resolv_domain` | `""` | Local domain name (renders the `domain` directive). |
+| `resolv_domain` | `""` | Local domain name (renders the `domain` directive). Ignored by the resolver when `resolv_search` is also set. |
 | `resolv_search` | `[]` | List of domains for the `search` directive (joined with spaces). |
 | `resolv_sortlist` | `[]` | List of address/netmask pairs for the `sortlist` directive (one per line). |
 | `resolv_options` | `[]` | List of resolver options rendered on a single `options` line (e.g. `timeout:2`, `attempts:1`, `rotate`). |

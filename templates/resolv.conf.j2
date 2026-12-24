@@ -1,10 +1,11 @@
 {{ ansible_managed | comment }}
 
-{% if resolv_search is defined and resolv_search | length > 0 %}
-search {{ resolv_search|join(' ') }}
-{% endif %}
+{# The last one of domain and search wins: search is more complete #}
 {% if resolv_domain is defined and resolv_domain | length > 0 %}
 domain {{ resolv_domain }}
+{% endif %}
+{% if resolv_search is defined and resolv_search | length > 0 %}
+search {{ resolv_search|join(' ') }}
 {% endif %}
 {% for ns in resolv_nameservers %}
 nameserver {{ ns }}
